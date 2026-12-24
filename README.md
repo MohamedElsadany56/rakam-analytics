@@ -1,6 +1,6 @@
 # Rakam Analytics | رقم — Landing Page
 
-A static page (HTML, CSS, and JavaScript) with no build steps. Egyptian Arabic by default with an English toggle, plus light and dark modes.
+A static page (HTML, CSS, and JavaScript) with no build steps. Language and light/dark mode follow the visitor's browser: Arabic browsers get Egyptian Arabic, all others get English. Visitors can switch either one, and their choice is remembered.
 
 ## Files
 

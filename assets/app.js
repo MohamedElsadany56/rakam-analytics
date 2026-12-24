@@ -68,10 +68,13 @@ function applyLang(l) {
   $('#lbNext').textContent = l === 'ar' ? '‹' : '›';
   $$('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent((WA_TEXT[a.dataset.wa] || WA_TEXT.general)[l]); });
   document.title = TITLES[l];
-  try { localStorage.setItem('rk-lang', l); } catch (e) {}
   buildWeek();
 }
-$('#lang').addEventListener('click', () => applyLang(lang === 'ar' ? 'en' : 'ar'));
+$('#lang').addEventListener('click', () => {
+  applyLang(lang === 'ar' ? 'en' : 'ar');
+  /* Save only an explicit choice; otherwise each visit follows the browser language */
+  try { localStorage.setItem('rk-lang-choice', lang); } catch (e) {}
+});
 
 /* ========== Light & Dark Theme ========== */
 function setTheme(t, save) {

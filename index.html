@@ -19,9 +19,10 @@
 (function(){
   var d=document.documentElement; d.classList.add('js');
   var t=null,l=null;
-  try{t=localStorage.getItem('rk-theme');l=localStorage.getItem('rk-lang');}catch(e){}
+  try{t=localStorage.getItem('rk-theme');l=localStorage.getItem('rk-lang-choice');}catch(e){}
   if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
   d.setAttribute('data-theme',t);
+  if(l!=='ar'&&l!=='en'){l=/^ar\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'ar':'en';}
   if(l==='en'){d.lang='en';d.dir='ltr';}
 })();
 </script>
