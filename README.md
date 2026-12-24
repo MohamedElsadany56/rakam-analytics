@@ -6,7 +6,7 @@ A static page (HTML, CSS, and JavaScript) with no build steps. Egyptian Arabic b
 
 * `index.html`: All text content (Arabic directly in the page, and English in `data-en` attributes). Edit copy from here.
 * `assets/style.css`: Colors are defined at the top of the file (`:root`). Brand colors: green (`--brand`) and dark blue.
-* `assets/app.js`: Animations and logic. Configuration is at the top of the file: WhatsApp number (`CONFIG.whatsapp`), pre-filled WhatsApp message (`WA_TEXT`), and data for the "Average Weekly Completion" chart (`WEEK` and `MILES`).
+* `assets/app.js`: Animations and logic. Configuration is at the top of the file: WhatsApp number (`CONFIG.whatsapp`), pre-filled WhatsApp messages per business type (`WA_TEXT`), and data for the "Average Weekly Completion" chart (`WEEK` and `MILES`).
 * `assets/img/`: Dashboard screenshots: `name.webp` (thumbnail) and `name-full.webp` (full-screen view).
 
 ## Adding a Dashboard

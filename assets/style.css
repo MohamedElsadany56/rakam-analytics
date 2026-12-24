@@ -155,6 +155,10 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.45;font-weight:700;text-wrap:bal
 .ico{width:42px;height:42px;padding:9px;border-radius:12px;background:var(--glow);color:var(--accent);margin-bottom:6px}
 .tile h3,.svc h3{font-size:19px;line-height:1.5}
 .tile p,.svc p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+.tile-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:auto;font-weight:600;font-size:15px;color:var(--accent)}
+.tile-cta::after{content:"\2192"}
+html[dir="rtl"] .tile-cta::after{content:"\2190"}
+.tile-cta:hover{text-decoration:underline;text-underline-offset:4px}
 .num{font:500 13px var(--f-mono);color:var(--amber)}
 
 /* القيمة */

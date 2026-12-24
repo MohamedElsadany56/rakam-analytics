@@ -1,9 +1,28 @@
 /* Rakam Analytics | رقم — Behavior & Animations (Vanilla JS, no external libraries) */
 
 const CONFIG = { whatsapp: '201030617425' };
+/* Keys match the data-wa="..." value on each link; an empty data-wa uses "general" */
 const WA_TEXT = {
-  ar: 'أهلاً رقم، عندي بيزنس وعايز أعرف أبدأ إزاي في تحليل بياناتي.',
-  en: 'Hello Rakam, I have a business and I would like to start analyzing my data.'
+  general: {
+    ar: 'أهلاً رقم، عندي بيزنس وعايز أعرف أبدأ إزاي في تحليل بياناتي.',
+    en: 'Hello Rakam, I have a business and I would like to start analyzing my data.'
+  },
+  cafe: {
+    ar: 'أهلاً رقم، عندي كافيه أو مطعم وعايز أعرف أنهي أصناف بتكسّب أكتر وإمتى بيبقى فيه زحمة.',
+    en: 'Hello Rakam, I have a café or restaurant and I want to know which items earn the most and when we are busiest.'
+  },
+  store: {
+    ar: 'أهلاً رقم، عندي متجر أونلاين وعايز أعرف أنهي منتجات تستاهل ريستوك وأنهي عملاء بيرجعوا.',
+    en: 'Hello Rakam, I have an online store and I want to know which products to restock and which customers come back.'
+  },
+  pharmacy: {
+    ar: 'أهلاً رقم، عندي صيدلية أو محل وعايز أعرف إيه اللي واقف على الرف وإيه اللي بيخلص بسرعة.',
+    en: 'Hello Rakam, I have a pharmacy or shop and I want to know what sits on the shelf and what runs out too often.'
+  },
+  clinic: {
+    ar: 'أهلاً رقم، عندي عيادة وعايز أفهم الحجوزات والغياب وأوقات الذروة.',
+    en: 'Hello Rakam, I have a clinic and I want to understand my bookings, no-shows and peak hours.'
+  }
 };
 const TITLES = {
   ar: 'Rakam Analytics | رقم — تحليل بيانات للبيزنس',
@@ -47,7 +66,7 @@ function applyLang(l) {
   $('#lang').setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
   $('#lbPrev').textContent = l === 'ar' ? '›' : '‹';
   $('#lbNext').textContent = l === 'ar' ? '‹' : '›';
-  $$('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(WA_TEXT[l]); });
+  $$('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent((WA_TEXT[a.dataset.wa] || WA_TEXT.general)[l]); });
   document.title = TITLES[l];
   try { localStorage.setItem('rk-lang', l); } catch (e) {}
   buildWeek();
