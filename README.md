@@ -9,8 +9,9 @@ A static page (HTML, CSS, and JavaScript) with no build steps. Egyptian Arabic b
 * `assets/app.js`: Animations and logic. Configuration is at the top of the file: WhatsApp number (`CONFIG.whatsapp`), pre-filled WhatsApp message (`WA_TEXT`), and data for the "Average Weekly Completion" chart (`WEEK` and `MILES`).
 * `assets/img/`: Dashboard screenshots: `name.webp` (thumbnail) and `name-full.webp` (full-screen view).
 
-## Adding a Café or Store Dashboard Later
+## Adding a Dashboard
 
-1. Place two screenshots in `assets/img/`: `cafe.webp` and `cafe-full.webp` (roughly 900px and 1800px wide).
-2. In `index.html`, search for `class="shot-card slot` (the two cards labeled "Coming Soon" / "قريبًا"), replace the entire card with a copy of an existing dashboard card, and update the `src`, title, and description. Increment `data-i` sequentially (4 and 5).
-3. No changes are needed in `app.js`: the full-screen viewer picks up the cards automatically.
+1. Place two screenshots in `assets/img/`: `name.webp` and `name-full.webp` (roughly 900px and 1800px wide).
+2. In `index.html`, copy an existing `shot-card` block inside `#gallery`, then update the `src`, title, and description. Number `data-i` in order, starting from 0.
+3. The `featured` class makes a card two columns wide. With five cards, keep it on exactly one so the grid stays full.
+4. No changes are needed in `app.js`: the full-screen viewer picks up the cards automatically.

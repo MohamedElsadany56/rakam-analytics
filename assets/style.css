@@ -203,15 +203,17 @@ html[dir="rtl"] .cmp-row>span{text-align:right}
 .shot-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .shot-body h3{font-size:18px;direction:ltr;text-align:start}
 html[dir="rtl"] .shot-body h3{text-align:right}
-html[dir="rtl"] .slot .shot-body h3{direction:rtl}
 .shot-body p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75;flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips li{padding:2px 10px;border-radius:999px;background:var(--surface2);font:500 12px var(--f-mono);color:var(--muted)}
-.slot{border-style:dashed;background:color-mix(in srgb,var(--surface) 35%,transparent);box-shadow:none}
-.skeleton{aspect-ratio:16/9;display:flex;align-items:flex-end;gap:8px;padding:18px 22px;background:var(--surface2)}
-.skeleton i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 35%,transparent),transparent) var(--surface2);background-size:200% 100%;animation:shimmer 1.8s linear infinite;border:1px solid var(--line)}
-.skeleton i:nth-child(1){height:40%}.skeleton i:nth-child(2){height:65%;animation-delay:.2s}.skeleton i:nth-child(3){height:50%;animation-delay:.4s}.skeleton i:nth-child(4){height:85%;animation-delay:.6s}.skeleton i:nth-child(5){height:60%;animation-delay:.8s}
-@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.shot-body .note{color:var(--muted);font-size:12.5px;line-height:1.7}
+.featured{grid-column:span 2}
+@media (min-width:1021px){
+  .featured{flex-direction:row}
+  .featured .shot-btn{flex:0 0 60%;width:60%;aspect-ratio:auto}
+  .featured .shot-body{justify-content:center}
+  .featured .shot-body p{flex:none}
+}
 
 /* الخطوات */
 .steps{display:flex;flex-direction:column;gap:18px;margin-top:22px}
@@ -304,6 +306,7 @@ html[dir="rtl"] .me-card:hover .more::after{transform:translate(-3px,-3px)}
   .sec{padding-block:64px}
   .hero{padding-block:40px 64px}
   .cards4,.cards3{grid-template-columns:1fr}
+  .featured{grid-column:auto}
   .dash{padding:16px}
   .nav-cta{display:none}
   .cmp-row{grid-template-columns:84px 1fr 74px;gap:8px}
@@ -322,6 +325,5 @@ html[dir="rtl"] .me-card:hover .more::after{transform:translate(-3px,-3px)}
   #proofSeg{stroke-dasharray:21.6 327}
   .bars i{width:var(--v)}
 }
-.slot{border:1.5px dashed var(--line)}
 
 html[lang="ar"] .eyebrow,html[lang="ar"] .kicker{font-family:var(--f-body);font-weight:500;font-size:15px}
