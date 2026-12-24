@@ -256,12 +256,15 @@ lb.addEventListener('touchend', e => {
 
 /* ========== Scroll & Interaction Effects ========== */
 function scrollFx() {
+  const fab = $('#waFab'), heroCta = $('.hero .cta'), contact = $('#contact');
   const bar = $('.progress'), links = $$('#menu a'), secs = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
   let queued = false;
   function update() {
     queued = false;
     const h = root.scrollHeight - innerHeight;
     bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0);
+    /* Show the floating button only while no other WhatsApp button is in view */
+    fab.classList.toggle('show', heroCta.getBoundingClientRect().bottom < 68 && contact.getBoundingClientRect().top > innerHeight);
     let c = null;
     secs.forEach(s => { if (s.getBoundingClientRect().top <= 120) c = s.id; });
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + c));

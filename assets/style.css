@@ -277,6 +277,13 @@ html[dir="rtl"] .me-card:hover .more::after{transform:translate(-3px,-3px)}
 .foot{padding-block:26px;font-size:14px;color:var(--muted)}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
+/* زر واتساب عائم للموبايل */
+.wa-fab{display:none}
+@media (max-width:640px){
+  .wa-fab{position:fixed;z-index:60;inset-inline-end:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
+  .wa-fab.show{opacity:1;visibility:visible;transform:none}
+}
+
 /* عرض اللوحة */
 .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(5,12,22,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lb[hidden]{display:none}
