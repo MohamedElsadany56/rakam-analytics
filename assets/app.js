@@ -214,7 +214,7 @@ if ('IntersectionObserver' in window) {
 
 /* ========== Full-Screen Dashboard Lightbox ========== */
 const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbOpen = $('#lbOpen');
-const shots = $$('.shot-btn').map(btn => {
+const shots = $$('button.shot-btn').map(btn => {
   const img = $('img', btn);
   return { btn, thumb: img, full: img.getAttribute('src').replace('.webp', '-full.webp'), title: $('h3', btn.closest('.shot-card')).textContent };
 });

@@ -1,0 +1,33 @@
+/* Story pages. Colors and shared parts come from style.css */
+.st{padding-block:48px 72px;max-width:1000px}
+.st-back{font-family:var(--f-body);white-space:nowrap}
+.st-head h1{margin-bottom:12px}
+.st-head .kicker{text-align:start}
+html[dir="rtl"] .st-head .kicker{text-align:right}
+.st-head .lead{font-size:19px;margin-bottom:0}
+.st-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.st-shot{margin:32px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.st-shot img,.st-step img{width:100%;height:auto}
+.st-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 32px;margin:24px 0 0;padding:24px 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.st-brief .wide{grid-column:1/-1}
+.st-brief dt{font-size:13.5px;font-weight:600;color:var(--accent)}
+.st-brief dd{margin:2px 0 0}
+.st-brief .chips{margin-top:6px}
+.st-story{margin-top:56px;max-width:720px;display:flex;flex-direction:column;gap:36px}
+.st-story li{padding-inline-start:24px;border-inline-start:4px solid var(--brand)}
+.st-story h2{font-size:22px;margin-bottom:6px}
+.st-story p{margin:0;font-size:17.5px;color:var(--muted)}
+.st-tour{margin-top:64px}
+.st-tour>h2{margin-bottom:24px}
+.st-tour h3{font-size:19px;line-height:1.6;margin-bottom:4px}
+.st-tour p{margin:0;color:var(--muted)}
+.st-step{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:center;margin-bottom:28px}
+.st-step.text{display:block;max-width:720px}
+.st-step img{border:1px solid var(--line);border-radius:12px;background:#fff}
+.st-you{margin-top:56px;padding:40px 28px;text-align:center;background:var(--surface2);border-radius:var(--r)}
+.st-you p{max-width:52ch;margin-inline:auto;color:var(--muted)}
+.st-next{display:block;margin-top:24px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .2s}
+.st-next:hover{border-color:var(--brand)}
+.st-next small{display:block;color:var(--muted)}
+.st-next b{font:600 18px/1.6 var(--f-display)}
+@media (max-width:720px){.st{padding-block:32px 56px}.st-step{grid-template-columns:1fr;gap:14px}.st-back{padding:0 10px;font-size:13px}.st-you{padding:32px 20px}}
